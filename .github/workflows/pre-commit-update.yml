@@ -3,6 +3,11 @@ name: pre-commit-update
 on:
   workflow_call:
     inputs:
+      runs_on:
+        description: 'Label of the runner to use'
+        required: false
+        default: 'ubuntu-latest'
+        type: string
       python_version:
         description: 'Python version to use'
         required: false
@@ -62,7 +67,7 @@ jobs:
   pre-commit-update:
     name: pre-commit-update
 
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runs_on || 'ubuntu-latest' }}
 
     permissions:
       contents: write
