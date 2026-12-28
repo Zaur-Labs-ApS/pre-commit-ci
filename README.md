@@ -9,7 +9,7 @@ pre-commit.ci is a great hosted service, but you might want a self-hosted altern
 * Drop-in reusable workflow - call it from any repo with a few lines of config
 * Configurable Python version - defaults to 3.14, override per-project
 * Fast cold runs with uv - uses Astral's uv for dependency installation
-* Cached hook environments - ~/.cache/pre-commit is keyed on OS, Python version, and config hash for near-instant warm runs
+* Cached hook environments - ~/.cache/pre-commit is keyed on OS, Python version, and config hash for near-instant warm runs. Self-hosted runners keep the environments in their own tool folder instead of using the cache
 * Optional auto-fix - automatically commits formatter and linter fixes back to the PR branch when enabled
 * Scheduled auto-update - bumps your hook versions on a cron and opens a single rolling PR (no duplicate PRs piling up)
 * CI-retriggering pushes via GitHub App - supply a bot's client ID and private key as secrets, and auto-fix commits will trigger your other workflows
@@ -29,7 +29,7 @@ Runs pre-commit on every pull request.
 
     jobs:
         run-pre-commit:
-            uses: Zaur-Labs-ApS/pre-commit-ci/.github/workflows/pre-commit.yml@v0.0.4
+            uses: Zaur-Labs-ApS/pre-commit-ci/.github/workflows/pre-commit.yml@v0.0.6
             with:
                 python_version: '3.13'
             permissions:
@@ -54,7 +54,7 @@ Runs pre-commit autoupdate on a schedule, and opens a PR against main if any hoo
 
     jobs:
         run-pre-commit-update:
-            uses: Zaur-Labs-ApS/pre-commit-ci/.github/workflows/pre-commit-update.yml@v0.0.4
+            uses: Zaur-Labs-ApS/pre-commit-ci/.github/workflows/pre-commit-update.yml@v0.0.6
             with:
                 python_version: '3.13'
             permissions:
@@ -113,7 +113,7 @@ By default, commits made by GITHUB_TOKEN don't trigger other workflows on the PR
 
     jobs:
         run-pre-commit:
-            uses: Zaur-Labs-ApS/pre-commit-ci/.github/workflows/pre-commit.yml@v0.0.4
+            uses: Zaur-Labs-ApS/pre-commit-ci/.github/workflows/pre-commit.yml@v0.0.6
             with:
                 python_version: '3.13'
                 bot_username: 'bot-name[bot]'
@@ -137,7 +137,7 @@ By default, commits made by GITHUB_TOKEN don't trigger other workflows on the PR
 
     jobs:
         run-pre-commit-update:
-            uses: Zaur-Labs-ApS/pre-commit-ci/.github/workflows/pre-commit-update.yml@v0.0.4
+            uses: Zaur-Labs-ApS/pre-commit-ci/.github/workflows/pre-commit-update.yml@v0.0.6
             with:
                 python_version: '3.13'
                 bot_username: 'bot-name[bot]'
