@@ -116,7 +116,15 @@ jobs:
         run: |
           uv tool install pre-commit==${{ inputs.pre_commit_version }}
 
+      # A self-hosted runner keeps its files between jobs, so it needs no cache.
+      # The environments hold absolute paths: a folder of the runner's own keeps
+      # out those that another runner's cache left in ~/.cache/pre-commit.
+      - name: Use a pre-commit folder of this runner's own
+        if: runner.environment == 'self-hosted'
+        run: echo "PRE_COMMIT_HOME=$RUNNER_TOOL_CACHE/pre-commit" >> "$GITHUB_ENV"
+
       - name: Cache pre-commit environments
+        if: runner.environment == 'github-hosted'
         uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: ~/.cache/pre-commit
